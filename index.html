@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Silence_Emran - Story</title>
+  <style>
+    @font-face {
+      font-family: 'BenSenHandwriting';
+      src: url('BenSenHandwriting.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      font-family: 'BenSenHandwriting', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      overflow-x: hidden;
+    }
+
+    #vanta-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 60px;
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .header h1 {
+      font-size: 56px;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      overflow: hidden;
+      white-space: nowrap;
+      width: 0;
+      border-right: .15em solid white; 
+      animation: typing 3s steps(12, end) forwards;
+    }
+
+    @keyframes typing {
+      from { width: 0; border-right: .15em solid white; }
+      to { width: 12ch; border-right: none; } 
+    }
+
+    .header p {
+      font-size: 24px;
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 300;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Author Dropdown Styles */
+    .author-dropdown {
+      margin-bottom: 40px;
+      text-align: center;
+      animation: fadeInUp 0.8s ease-out;
+      animation-delay: 0.1s;
+      animation-fill-mode: both;
+    }
+
+    .dropdown-btn {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 15px 35px;
+      font-size: 24px;
+      font-family: 'BenSenHandwriting', sans-serif;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dropdown-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .dropdown-btn:active {
+      transform: translateY(0);
+    }
+
+    .dropdown-arrow {
+      transition: transform 0.3s ease;
+      display: inline-block;
+    }
+
+    .dropdown-arrow.rotate {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease-out;
+      margin-top: 20px;
+    }
+
+    .dropdown-content.show {
+      max-height: 800px;
+    }
+
+    .author-image {
+      max-width: 400px;
+      width: 85%;
+      height: auto;
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .cards-container {
+      display: flex;
+      gap: 40px;
+      max-width: 1200px;
+      width: 100%;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .story-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px) saturate(180%);
+      -webkit-backdrop-filter: blur(15px) saturate(180%);
+      border-radius: 24px;
+      padding: 50px 40px;
+      width: 350px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s ease-out;
+      animation-fill-mode: both;
+    }
+
+    .story-card:nth-child(1) { animation-delay: 0.2s; }
+    .story-card:nth-child(2) { animation-delay: 0.4s; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .story-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .story-card:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(31, 38, 135, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .story-card:hover::before { opacity: 1; }
+    .story-card:active { transform: translateY(-5px) scale(1.01); }
+
+    .card-icon {
+      width: 80px; height: 80px;
+      margin: 0 auto 25px;
+      background: transparent;
+      border-radius: 20px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 40px; color: white;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .story-card:hover .card-icon {
+      transform: rotate(5deg) scale(1.1);
+      box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+    }
+
+    .card-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      margin-bottom: 15px;
+      position: relative; z-index: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-description {
+      font-size: 18px;
+      color: rgba(255, 255, 255, 0.95);
+      text-align: center;
+      line-height: 1.6;
+      position: relative; z-index: 1;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .card-arrow {
+      margin-top: 25px; text-align: center;
+      font-size: 24px; color: #ffffff;
+      transition: transform 0.3s ease;
+      position: relative; z-index: 1;
+      text-shadow: 0 2px 8px rgba(102, 126, 234, 0.5);
+    }
+
+    .story-card:hover .card-arrow { transform: translateX(10px); }
+
+    /* Responsive Styles */
+    @media (max-width: 1024px) {
+      .header h1 { font-size: 42px; }
+      .header p { font-size: 18px; }
+      .dropdown-btn { font-size: 18px; padding: 13px 30px; }
+      .author-image { max-width: 350px; }
+      .story-card { width: 320px; padding: 45px 35px; }
+      .card-icon { width: 75px; height: 75px; font-size: 38px; }
+      .card-title { font-size: 30px; }
+    }
+
+    @media (max-width: 768px) {
+      .container { padding: 30px 15px; }
+      .header { margin-bottom: 40px; }
+      .header h1 { font-size: 36px; }
+      .header p { font-size: 16px; }
+      .author-dropdown { margin-bottom: 30px; }
+      .dropdown-btn { font-size: 16px; padding: 12px 25px; }
+      .author-image { max-width: 320px; width: 80%; }
+      .cards-container { gap: 25px; }
+      .story-card { width: 100%; max-width: 350px; padding: 40px 30px; }
+      .card-icon { width: 70px; height: 70px; font-size: 35px; }
+      .card-title { font-size: 28px; }
+      .card-description { font-size: 15px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 20px 10px; }
+      .header h1 { font-size: 32px; }
+      .header p { font-size: 14px; }
+      .dropdown-btn { font-size: 15px; padding: 10px 20px; }
+      .author-image { max-width: 300px; width: 80%; }
+      .story-card { padding: 35px 25px; }
+      .card-icon { width: 65px; height: 65px; font-size: 32px; }
+      .card-title { font-size: 26px; }
+      .card-description { font-size: 14px; }
+    }
+
+    @media (min-width: 1920px) {
+      .header h1 { font-size: 56px; }
+      .header p { font-size: 24px; }
+      .dropdown-btn { font-size: 22px; padding: 18px 40px; }
+      .author-image { max-width: 500px; }
+      .story-card { width: 400px; padding: 60px 50px; }
+      .card-icon { width: 90px; height: 90px; font-size: 45px; }
+      .card-title { font-size: 36px; }
+      .card-description { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="vanta-bg"></div>
+
+  <div class="container">
+    <div class="header">
+      <h1>⁜ সাইলেন্স ⁜ </h1>
+      <p>গল্পের পেছনের গল্প</p>
+    </div>
+
+    <!-- Author Dropdown -->
+    <div class="author-dropdown">
+      <button class="dropdown-btn" onclick="toggleDropdown()">
+        লেখক পরিচিতি
+        <span class="dropdown-arrow">▼</span>
+      </button>
+      <div id="dropdownContent" class="dropdown-content">
+        <img src="about.png" alt="লেখক পরিচিতি" class="author-image">
+      </div>
+    </div>
+
+    <div class="cards-container">
+      <div class="story-card" onclick="openPart('part1')">
+        <div class="card-icon">১</div>
+        <h2 class="card-title">পর্বঃ-০১</h2>
+        <p class="card-description">জীবনটা কি রসায়ন ❓<br> ভালো মানুষের সংকেত কি❓</p>
+        <div class="card-arrow">→</div>
+      </div>
+
+      <div class="story-card" onclick="openPart('part2')">
+        <div class="card-icon">২</div>
+        <h2 class="card-title">পর্বঃ-০২</h2>
+        <p class="card-description">একটি ফোনালাপ 📞...<br> ভয়াল রাতের আধাঁর ঠেলে কে এলো ঐ...❓</p>
+        <div class="card-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+  <script>
+    function toggleDropdown() {
+      const content = document.getElementById('dropdownContent');
+      const arrow = document.querySelector('.dropdown-arrow');
+      content.classList.toggle('show');
+      arrow.classList.toggle('rotate');
+    }
+
+    function openPart(part) {
+      if (part === 'part1') { window.location.href = 'part1.html'; }
+      else if (part === 'part2') { window.location.href = 'part2.html'; }
+    }
+
+    // Touch feedback
+    const cards = document.querySelectorAll('.story-card');
+    cards.forEach(card => {
+      card.addEventListener('touchstart', function() {
+        this.style.transform = 'translateY(-5px) scale(1.01)';
+      });
+      card.addEventListener('touchend', function() {
+        this.style.transform = 'translateY(-10px) scale(1.02)';
+      });
+    });
+
+    // Vanta.js Birds Background
+    VANTA.BIRDS({
+      el: "#vanta-bg",
+      mouseControls: true,
+      touchControls: true,
+      gyroControls: false,
+      minHeight: 200.00,
+      minWidth: 200.00,
+      scale: 1.00,
+      scaleMobile: 1.00,
+      color1: 0xffffff,
+      color2: 0x0,
+      colorMode: "lerp",
+      birdSize: 1.40,
+      separation: 100.00,
+      quantity: 2.00
+    });
+  </script>
+</body>
+</html>
